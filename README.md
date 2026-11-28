@@ -112,10 +112,12 @@ Currently supported features:
 - Tick events
 - Player join / leave events and playerlist
 - Commands, including permissions, arguments and subcommands
+- Running server commands and retrieving their results
+- Chat interaction, including listening to and blocking chat messages, and sending system messages
 
 Planned features: 
 - Basic networking
-- Deeper server interaction (such as modlist, save control, command execution, etc)
+- Deeper server interaction (such as modlist, save control, etc)
 - Toasts (1.12+)
 - Some form of basic gui?
 - Possibly an extension system
