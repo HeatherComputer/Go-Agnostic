@@ -25,7 +25,7 @@ public class ChatHandler {
     @SubscribeEvent
     public void onChat(ServerChatEvent event) {
         Player player = new Player(event.getPlayer());
-        Message message = new Message(player, event.getComponent().getString(), event);
+        Message message = new Message(player, event.getMessage(), event);
         ChatManager.internal_onChat(message);
     }
 
