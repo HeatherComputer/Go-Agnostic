@@ -93,8 +93,12 @@ public @interface Mod {
         /**
          * Forge 1.7.10.
          */
-        FORGE_1_7_10;
+        FORGE_1_7_10,
 
+        /**
+         * Fabric 1.18
+         */
+        FABRIC_1_18;
 
         /**
          * Internal! Not intended for use by mod authors.
@@ -106,12 +110,16 @@ public @interface Mod {
 
                 case NEO_1_21:
                     return "neoforge-1.21";
+
                 case FORGE_1_16:
                     return "forge-1.16";
                 case FORGE_1_12:
                     return "forge-1.12";
                 case FORGE_1_7_10:
                     return "forge-1.7.10";
+
+                case FABRIC_1_18:
+                    return "fabric-1.18";
 
                 default:
                     throw new IllegalArgumentException("Unknown target: " + this);
@@ -129,11 +137,15 @@ public @interface Mod {
 
                 case NEO_1_21:
                     return new String[]{"META-INF/neoforge.mods.toml"};
+
                 case FORGE_1_16:
                     return new String[]{"META-INF/mods.toml", "pack.mcmeta"};
                 case FORGE_1_12:
                 case FORGE_1_7_10:
                     return new String[]{"mcmod.info"};
+
+                case FABRIC_1_18:
+                    return new String[]{"fabric.mod.json"};
 
                 default:
                     throw new IllegalArgumentException("Unknown target: " + this);
@@ -202,6 +214,9 @@ public @interface Mod {
                 case FORGE_1_12:
                 case FORGE_1_7_10:
                     return Modloader.FORGE;
+
+                case FABRIC_1_18:
+                    return Modloader.FABRIC;
 
                 default:
                     throw new IllegalArgumentException("Unknown target: " + this);
