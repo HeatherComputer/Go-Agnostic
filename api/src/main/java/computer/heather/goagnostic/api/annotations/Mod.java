@@ -96,7 +96,7 @@ public @interface Mod {
         FORGE_1_7_10,
 
         /**
-         * Fabric 1.18
+         * Fabric 1.18.
          */
         FABRIC_1_18;
 
