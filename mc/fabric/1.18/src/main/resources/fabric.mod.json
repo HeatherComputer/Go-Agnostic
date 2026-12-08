@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "goagnosticmodid",
+	"version": "goagnosticmodversion",
+	"name": "goagnosticmodid",
+	"description": "goagnosticmoddescription",
+	"authors": [
+		"goagnosticmodauthors"
+	],
+	"contact": {
+		"homepage": "",
+		"sources": ""
+	},
+	"license": "goagnosticmodlicense",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"goagnosticmodgroup.goagnosticmodid.goagnosticmodid"
+		]
+	},
+	"mixins": [
+		"goagnosticmodid.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.18",
+		"java": ">=17",
+		"fabric": "*"
+	}
+}
