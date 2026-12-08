@@ -244,7 +244,8 @@ public class ProcessorBase extends AbstractProcessor {
                 for (String fileName : target.getModTextTemplatePaths()) {
                     //Now we need to output a correctly generated mods.toml (or similar for the version in use)
                     String inputLocation = "/templates/GoAgnosticTemplate-" + target.getImplName() + "/" + fileName;
-                    File outputFile = new File(outputDir, fileName);
+                    //Mixins need this. If we need any more complex replacements within filenames we'll refactor into something more dynamic
+                    File outputFile = new File(outputDir, fileName.replace("goagnosticmodid", mod.modid()));
                     if (!outputFile.getParentFile().exists()) outputFile.getParentFile().mkdirs();
                     ModTomlRemapper.remapModToml(inputLocation, outputFile, mod, getClass());
                 }
