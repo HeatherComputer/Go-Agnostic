@@ -1,0 +1,2 @@
+ldc COMMANDNAME
+invokestatic net/minecraft/class_2170 method_9247 (Ljava/lang/String;)Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;
