@@ -127,6 +127,9 @@ public abstract class CommandGen {
             case FORGE_1_7_10:
                 return new ForgeCommandGens.FORGE_1_7_10(target.getImplName(), qualifiedName);
 
+            case FABRIC_1_18:
+                return new BrigadierCommandGens.FABRIC(target.getImplName());
+
             default:
                 throw new IllegalArgumentException("Unknown target: " + target.getImplName());
                 

@@ -79,11 +79,11 @@ public class ProcessorUtils {
                 }
 
                 for (String toReplace : toSwap.keySet()) {
-                    internalName = internalName.replace(toReplace, toSwap.get(toReplace));
+                    internalName = remapString(mod, internalName.replace(toReplace, toSwap.get(toReplace)));
                 }
                 
                 for (String toReplace : additionalReplacements.keySet()) {
-                    internalName = internalName.replace(toReplace, additionalReplacements.get(toReplace));
+                    internalName = remapString(mod, internalName.replace(toReplace, additionalReplacements.get(toReplace)));
                 }
                 
                 return internalName;

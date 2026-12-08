@@ -1,6 +1,11 @@
 package computer.heather.goagnostic.internal.commandgen.misc;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 
 import javax.annotation.processing.ProcessingEnvironment;
 import javax.lang.model.element.Element;
@@ -15,8 +20,11 @@ import computer.heather.goagnostic.api.annotations.Mod.Target;
 import computer.heather.goagnostic.api.command.args.ArgumentType;
 import computer.heather.goagnostic.internal.annotationprocessors.CommandProcessor;
 import computer.heather.goagnostic.internal.annotationprocessors.ModProcessor;
+import computer.heather.goagnostic.internal.annotationprocessors.ProcessorBase;
 import computer.heather.goagnostic.internal.commandgen.CommandGen;
+import computer.heather.goagnostic.internal.commandgen.legacy.ForgeCommandGens.FORGE_1_12;
 import computer.heather.goagnostic.internal.util.ProcessorUtils;
+import computer.heather.goagnostic.internal.util.StringUtils;
 
 public class BrigadierCommandGens {
     
@@ -123,6 +131,70 @@ public class BrigadierCommandGens {
             }
         }
 
+    }
+
+    public static class FABRIC extends BASE {
+
+        public static final List<String> generatedClasses = new ArrayList<String>();
+        private final String implName;
+        
+        public FABRIC(String implName) throws IOException {
+            super(implName);
+            this.implName = implName;
+        }
+        
+        @Override 
+        public void finalise(Target target, String className) {
+            generatedClasses.add(className);
+
+            ProcessorBase.addFinaliseTask(target.getImplName() + "cmdfinalise", this::finaliseTask);
+
+        }
+
+        private void finaliseTask(File buildDir, Mod mod) {
+            try {
+                CommandGen dummyGen = new CommandGen.DUMMY(ProcessorUtils.readAllBytes(FORGE_1_12.class.getResourceAsStream
+                    ("/templates/GoAgnosticTemplate-" + implName + "/goagnosticmodgroup/goagnosticmodid/util/CommandHandler$Registrar.class.bin")));
+            
+                //First up we pop the 0 array size marker, and replace it with the correct size
+                int count = 1;
+                dummyGen.injectIntoMethod(count++, "getCommands", "pop");
+                dummyGen.injectIntoMethod(count++, "getCommands", "iconst " + generatedClasses.size());
+                count++;
+
+                //Next we populate the array
+                int i = 0;
+                for (String clasz : generatedClasses) {
+                    dummyGen.injectIntoMethod(count++, "getCommands", "dup");
+                    dummyGen.injectIntoMethod(count++, "getCommands", "iconst " + i);
+                    i++;
+                    dummyGen.injectIntoMethod(count++, "getCommands", "class L" + clasz.substring(0, clasz.length() - 6) + ";");
+                    dummyGen.injectIntoMethod(count++, "getCommands", "aastore");
+                }
+
+                //Now write the class file
+                
+                File outputDir = new File(buildDir, "goagnostic/" + implName);
+
+                byte[] remapped = ProcessorUtils.remapFile(dummyGen.getRemappedBytes(), mod, "", new HashMap<>());
+
+                File outputFile = new File(outputDir, StringUtils.lowerWithSlashes(mod
+                        .group() + "." + mod.modid() + ".") + "util/CommandHandler$Registrar.class");
+                        
+                    if (!outputFile.getParentFile().exists()) outputFile.getParentFile().mkdirs();
+                        
+                    FileOutputStream fileOutputStream = new FileOutputStream(outputFile);
+                    fileOutputStream.write(remapped);
+                    fileOutputStream.flush();
+                    fileOutputStream.close();
+
+            } catch (IOException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+                
+        }
+        
     }
 
 }//.getQualifiedName().toString().replace(".", "/")

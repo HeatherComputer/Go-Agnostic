@@ -145,7 +145,7 @@ public @interface Mod {
                     return new String[]{"mcmod.info"};
 
                 case FABRIC_1_18:
-                    return new String[]{"fabric.mod.json"};
+                    return new String[]{"fabric.mod.json", "goagnosticmodid.mixins.json"};
 
                 default:
                     throw new IllegalArgumentException("Unknown target: " + this);
@@ -161,6 +161,8 @@ public @interface Mod {
             switch (this) {
                 case FORGE_1_12: 
                 case FORGE_1_7_10: return new String[]{"/util/GACommandBase"};
+
+                case FABRIC_1_18: return new String[]{"/mixin/ServerChatMixin"};
                 default : return new String[] {};
             }
         }
