@@ -198,6 +198,9 @@ public @interface Mod {
                 case FORGE_1_7_10:
                     return MCVersion.v1_7_10;
 
+                case FABRIC_1_18:
+                    return MCVersion.v1_18;
+
                 default:
                     throw new IllegalArgumentException("Unknown target: " + this);
             }
