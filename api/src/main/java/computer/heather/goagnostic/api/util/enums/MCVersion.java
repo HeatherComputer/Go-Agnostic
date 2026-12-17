@@ -14,6 +14,7 @@ public enum MCVersion {
     v1_16,
     /** Minecraft 1.18. */
     v1_18,
+    v1_19,
     /** Minecraft 1.21. */
     v1_21;
 
