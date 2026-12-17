@@ -27,7 +27,7 @@ This is still very much work in progress.
 | 1.19.2 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.19.1 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.19 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.18.2 | ⬜ | ⬜ | ✅ | ⬜ | |
+| 1.18.2 | ⬜ | ⬜ | ✅ | ⬜ | Template compiles, but is untested and isn't available as a build target yet. |
 | 1.18 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.16.5 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.12.2 | ✅ | ⬜ | ⬜ | ⬜ | |
