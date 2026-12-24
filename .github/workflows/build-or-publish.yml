@@ -173,4 +173,15 @@ jobs:
         env:
           ORG_GRADLE_PROJECT_heatherMavenUsername: ${{ secrets.MAVEN_USERNAME }}
           ORG_GRADLE_PROJECT_heatherMavenPassword: ${{ secrets.MAVEN_PASSWORD }}
-        run: ./gradlew --no-daemon publish
+        run: |
+          if [[ -z "$ORG_GRADLE_PROJECT_heatherMavenUsername" ]]; then
+            echo "MAVEN_USERNAME is missing."
+            exit 1
+          fi
+        
+          if [[ -z "$ORG_GRADLE_PROJECT_heatherMavenPassword" ]]; then
+            echo "MAVEN_PASSWORD is missing."
+            exit 1
+          fi
+        
+          ./gradlew --no-daemon publish
