@@ -116,10 +116,8 @@ public abstract class CommandGen {
         switch (target) {
 
             case NEO_1_21:
-                return new BrigadierCommandGens.BASE(target.getImplName());
-            
+            case FORGE_1_19:
             case FORGE_1_18:
-                return new BrigadierCommandGens.BASE(target.getImplName());
             case FORGE_1_16:
                 return new BrigadierCommandGens.BASE(target.getImplName());
             
