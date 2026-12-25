@@ -15,14 +15,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.Util;
 
 public class Server implements computer.heather.goagnostic.api.util.server.Server {
 
     @Override
     public void sendMessage(String message) {
-        for (Player player : getPlayers()) {
-            player.sendMessage(message);
-        }
+        goagnosticmodid.server.sendMessage(new TextComponent(message), Util.NIL_UUID);
     }
 
     @Override

@@ -12,6 +12,8 @@
 
 # Package Files #
 *.jar
+#Include gradle wrappers
+!**/gradle/wrapper/gradle-wrapper.jar 
 *.war
 *.nar
 *.ear

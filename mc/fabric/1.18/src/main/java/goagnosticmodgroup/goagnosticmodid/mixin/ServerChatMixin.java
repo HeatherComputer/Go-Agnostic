@@ -29,6 +29,10 @@ public abstract class ServerChatMixin {
     )
     private void onPlayerChat(TextFilter.FilteredText msg, CallbackInfo ci) {
         String text = msg.getFiltered();
+        // Ignore commands
+        if (text.startsWith("/")) {
+            return;
+        }
         Message message = new Message(new Player(player), text, ci);
 
         ChatManager.internal_onChat(message);
