@@ -18,10 +18,10 @@ This is still very much work in progress.
 | 1.20.6 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.20.5 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.20.4 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.20.3 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.20.2 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.20.1 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.20 | ⬜ | ⬜ | ✅ | ⬜ | |
+| 1.20.3 | ⬜ | ✅ | ⬜ | ⬜ | Command execution currently fails silently. |
+| 1.20.2 | ✅ | ⬜ | ⬜ | ⬜ | |
+| 1.20.1 | ✅ | ⬜ | ⬜ | ⬜ | |
+| 1.20 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.19.4 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.19.3 | ⬜ | ⬜ | ⬜ | ❌ | |
 | 1.19.2 | ✅ | ⬜ | ⬜ | ⬜ | |
@@ -32,6 +32,8 @@ This is still very much work in progress.
 | 1.16.5 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.12.2 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.7.10 | ✅ | ⬜ | ⬜ | ⬜ | |
+
+Forge 1.20, 1.20.1 and 1.20.2 share the `FORGE_1_20` target. All three report `MCVersion.v1_20` rather than the exact patch version.
 
 Forge 1.19 and 1.19.2 use separate templates due to changes to Minecraft's chat API. The generated mod metadata allows `[1.19,1.19.2)` for `FORGE_1_19` and `[1.19.2,1.20)` for `FORGE_1_19_2`. These ranges aren't a guarantee of support for other patch versions.
 
@@ -142,7 +144,7 @@ The `Build Go!Agnostic` GitHub Actions workflow can be run manually from the Act
 
 Publishing requires the `MAVEN_USERNAME` and `MAVEN_PASSWORD` secrets. The workflow builds the templates before the API so their compiled bytecode can be bundled into it.
 
-Both Forge 1.19 and 1.19.2 templates are built using Java 17. If building Go!Agnostic locally, build the templates you need before building `api`.
+The Forge 1.19, 1.19.2 and 1.20 templates are built using Java 17. If building Go!Agnostic locally, build the templates you need before building `api`.
 
 # Mods using Go!Agnostic
 
