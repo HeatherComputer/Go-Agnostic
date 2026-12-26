@@ -83,7 +83,8 @@ public @interface Mod {
          */
         NEO_1_21,
 
-
+        
+        FORGE_1_20,
         /**
          * Forge 1.19.2. Uses a separate template from {@link #FORGE_1_19} due to changes to Minecraft's chat API.
          */
@@ -125,6 +126,8 @@ public @interface Mod {
                 case NEO_1_21:
                     return "neoforge-1.21";
 
+                case FORGE_1_20:
+                    return "forge-1.20";
                 case FORGE_1_19_2:
                     return "forge-1.19.2";
                 case FORGE_1_19:
@@ -158,6 +161,7 @@ public @interface Mod {
                 case NEO_1_21:
                     return new String[]{"META-INF/neoforge.mods.toml"};
 
+                case FORGE_1_20:
                 case FORGE_1_19_2:
                 case FORGE_1_19:
                 case FORGE_1_18:
@@ -214,6 +218,8 @@ public @interface Mod {
             switch (this) {
                 case NEO_1_21:
                     return MCVersion.v1_21;
+                case FORGE_1_20:
+                    return MCVersion.v1_20;
                 case FORGE_1_19_2:
                     return MCVersion.v1_19_2;
                 case FORGE_1_19:
@@ -243,7 +249,8 @@ public @interface Mod {
             switch (this) {
                 case NEO_1_21:
                     return Modloader.NEOFORGE;
-
+                
+                case FORGE_1_20:
                 case FORGE_1_19_2:
                 case FORGE_1_19:
                 case FORGE_1_18:
