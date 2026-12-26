@@ -18,9 +18,7 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
 
     @Override
     public void sendMessage(String message) {
-        for (Player player : getPlayers()) {
-            player.sendMessage(message);
-        }
+        goagnosticmodid.server.sendSystemMessage(Component.literal(message));
     }
 
     @Override
