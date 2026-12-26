@@ -50,7 +50,7 @@ public class goagnosticmodid
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(new ChatHandler());
         goAgnosticMod.internal_setServerSupplier(() -> new Server());
-        goAgnosticMod.internal_setTarget(Target.FORGE_1_19);
+        goAgnosticMod.internal_setTarget(Target.FORGE_1_19_2);
     }
 
     @SubscribeEvent
