@@ -23,7 +23,7 @@ public class ChatHandler {
 
 
     @SubscribeEvent
-    public void onChat(ServerChatEvent event) {
+    public void onChat(ServerChatEvent.Submitted event) {
         Player player = new Player(event.getPlayer());
         Message message = new Message(player, event.getMessage().getString(), event);
         ChatManager.internal_onChat(message);
