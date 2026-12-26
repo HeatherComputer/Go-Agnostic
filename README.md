@@ -24,13 +24,13 @@ This is still very much work in progress.
 | 1.20 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.19.4 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.19.3 | ⬜ | ⬜ | ⬜ | ❌ | |
-| 1.19.2 | ✅ | ⬜ | ⬜ | ⬜ | Separate build target (`FORGE_1_19_2`). |
+| 1.19.2 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.19.1 | ⬜ | ⬜ | ⬜ | ❌ | |
-| 1.19 | ✅ | ⬜ | ⬜ | ⬜ | Separate build target (`FORGE_1_19`). |
+| 1.19 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.18.2 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.18 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.16.5 | ✅ | ⬜ | ⬜ | ⬜ | |
-| 1.12.2 | ✅ | ⬜ | ⬜ | ⬜ | Clients aren't required to have the generated mod installed. |
+| 1.12.2 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.7.10 | ✅ | ⬜ | ⬜ | ⬜ | |
 
 Forge 1.19 and 1.19.2 use separate templates due to changes to Minecraft's chat API. The generated mod metadata allows `[1.19,1.19.2)` for `FORGE_1_19` and `[1.19.2,1.20)` for `FORGE_1_19_2`. These ranges aren't a guarantee of support for other patch versions.
