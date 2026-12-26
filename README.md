@@ -18,7 +18,7 @@ This is still very much work in progress.
 | 1.20.6 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.20.5 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.20.4 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.20.3 | ⬜ | ⬜ | ✅ | ⬜ | |
+| 1.20.3 | ⬜ | ✅ | ⬜ | ⬜ | Command execution currently fails silently. |
 | 1.20.2 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.20.1 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.20 | ✅ | ⬜ | ⬜ | ⬜ | |
