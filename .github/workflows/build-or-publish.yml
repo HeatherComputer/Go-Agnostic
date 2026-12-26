@@ -108,6 +108,11 @@ jobs:
             java: '17'
             task: build
 
+          - target: forge-1.20
+            directory: mc/forge/1.20
+            java: '17'
+            task: build
+
           - target: neoforge-1.21
             directory: mc/neoforge/1.21
             java: '21'
