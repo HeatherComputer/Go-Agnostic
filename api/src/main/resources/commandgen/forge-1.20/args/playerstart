@@ -1,0 +1,3 @@
+ldc ARGNAME
+invokestatic net/minecraft/commands/arguments/EntityArgument m_91466_ ()Lnet/minecraft/commands/arguments/EntityArgument;
+invokestatic net/minecraft/commands/Commands m_82129_ (Ljava/lang/String;Lcom/mojang/brigadier/arguments/ArgumentType;)Lcom/mojang/brigadier/builder/RequiredArgumentBuilder;

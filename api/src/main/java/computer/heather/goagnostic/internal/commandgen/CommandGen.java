@@ -116,6 +116,7 @@ public abstract class CommandGen {
         switch (target) {
 
             case NEO_1_21:
+            case FORGE_1_20:
             case FORGE_1_19_2:
             case FORGE_1_19:
             case FORGE_1_18:
