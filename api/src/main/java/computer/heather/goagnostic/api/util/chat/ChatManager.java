@@ -13,7 +13,7 @@ public class ChatManager {
     //Mods use this if they're interested in listening to chat.
     /**
      * Set the chat listener for this mod, replacing any previous listener.
-     * The listener receives player-authored public chat, not system messages, command output or private messages.
+     * The listener receives player-authored public chat, not system messages, typed commands, command output or private messages.
      * @param consumer the listener, or null to remove it. Prefer an empty consumer when no handling is needed.
      */
     public static void setChatListener(Consumer<ChatMessage> consumer) {

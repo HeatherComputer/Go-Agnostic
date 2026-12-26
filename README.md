@@ -23,15 +23,17 @@ This is still very much work in progress.
 | 1.20.1 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.20 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.19.4 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.19.3 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.19.2 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.19.1 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.19 | ⬜ | ⬜ | ✅ | ⬜ | |
+| 1.19.3 | ⬜ | ⬜ | ⬜ | ❌ | |
+| 1.19.2 | ✅ | ⬜ | ⬜ | ⬜ | |
+| 1.19.1 | ⬜ | ⬜ | ⬜ | ❌ | |
+| 1.19 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.18.2 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.18 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.16.5 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.12.2 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.7.10 | ✅ | ⬜ | ⬜ | ⬜ | |
+
+Forge 1.19 and 1.19.2 use separate templates due to changes to Minecraft's chat API. The generated mod metadata allows `[1.19,1.19.2)` for `FORGE_1_19` and `[1.19.2,1.20)` for `FORGE_1_19_2`. These ranges aren't a guarantee of support for other patch versions.
 
 </details>
 
@@ -129,6 +131,18 @@ Planned features:
 Got a request for a version or feature to support? Let me know!
 
 More extensive documentation to come!
+
+# Building Go!Agnostic
+
+The `Build Go!Agnostic` GitHub Actions workflow can be run manually from the Actions tab. This is for building Go!Agnostic itself, not mods using it.
+
+- `build-only` - Build the templates and API, and upload the resulting jars as workflow artefacts without publishing. Specify a version.
+- `bleedingedge` - Publish `BLEEDINGEDGE-SNAPSHOT` to the [snapshot Maven repository](https://maven.heather.computer/public-snapshot). Only runs on `dev` and ignores the supplied version.
+- `release` - Publish to the [release Maven repository](https://maven.heather.computer/public). Only runs on `master` and requires a version that doesn't end in `-SNAPSHOT`.
+
+Publishing requires the `MAVEN_USERNAME` and `MAVEN_PASSWORD` secrets. The workflow builds the templates before the API so their compiled bytecode can be bundled into it.
+
+Both Forge 1.19 and 1.19.2 templates are built using Java 17. If building Go!Agnostic locally, build the templates you need before building `api`.
 
 # Mods using Go!Agnostic
 
