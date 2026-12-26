@@ -18,14 +18,14 @@ public class ChatHandler {
 
 
     public void sendMessage(String message) {
-        goagnosticmodid.server.getPlayerList().broadcastSystemMessage(Component.literal(message), false);
+        goagnosticmodid.server.getPlayerList().broadcastSystemMessage(Component.literal(message), ChatType.CHAT);
     }
 
 
     @SubscribeEvent
     public void onChat(ServerChatEvent event) {
         Player player = new Player(event.getPlayer());
-        Message message = new Message(player, event.getMessage().getString(), event);
+        Message message = new Message(player, event.getMessage(), event);
         ChatManager.internal_onChat(message);
     }
 
