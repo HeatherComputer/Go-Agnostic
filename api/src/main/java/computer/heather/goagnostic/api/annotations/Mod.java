@@ -85,7 +85,7 @@ public @interface Mod {
 
         
         /**
-         * Forge 1.20, including 1.20.1.
+         * Forge 1.20, including 1.20.1 and 1.20.2.
          */
         FORGE_1_20,
         /**
