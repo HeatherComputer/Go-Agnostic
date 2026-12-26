@@ -31,7 +31,7 @@ import net.minecraftforge.fml.common.gameevent.TickEvent.ServerTickEvent;
 
 
 
-@Mod(modid = goagnosticmodid.MOD_ID, name = goagnosticmodid.MOD_ID, version = goagnosticmodid.MOD_VERSION)
+@Mod(modid = goagnosticmodid.MOD_ID, name = goagnosticmodid.MOD_ID, version = goagnosticmodid.MOD_VERSION, acceptableRemoteVersions = "*")
 @EventBusSubscriber
 public class goagnosticmodid
 {
