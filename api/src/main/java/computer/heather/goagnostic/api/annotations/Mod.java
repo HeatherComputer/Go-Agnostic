@@ -84,7 +84,13 @@ public @interface Mod {
         NEO_1_21,
 
 
+        /**
+         * Forge 1.19.2. Uses a separate template from {@link #FORGE_1_19} due to changes to Minecraft's chat API.
+         */
         FORGE_1_19_2,
+        /**
+         * Forge 1.19.
+         */
         FORGE_1_19,
         /**
          * Forge 1.18, including 1.18.2.
