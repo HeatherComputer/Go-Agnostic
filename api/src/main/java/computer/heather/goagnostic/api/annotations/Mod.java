@@ -79,7 +79,7 @@ public @interface Mod {
         NEO_ALL,
 
         /**
-         * NeoForge 1.21.
+         * NeoForge 1.21, including 1.21.1.
          */
         NEO_1_21,
 

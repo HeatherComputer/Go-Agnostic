@@ -74,7 +74,7 @@ Forge 1.19 and 1.19.2 use separate templates due to changes to Minecraft's chat 
 | 1.21.4 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.21.3 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.21.2 | ⬜ | ⬜ | ✅ | ⬜ | |
-| 1.21.1 | ⬜ | ⬜ | ✅ | ⬜ | |
+| 1.21.1 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.21 | ✅ | ⬜ | ⬜ | ⬜ | |
 | 1.20.6 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.20.5 | ⬜ | ⬜ | ✅ | ⬜ | |
@@ -82,6 +82,8 @@ Forge 1.19 and 1.19.2 use separate templates due to changes to Minecraft's chat 
 | 1.20.3 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.20.2 | ⬜ | ⬜ | ✅ | ⬜ | |
 | 1.20.1 | ⬜ | ⬜ | ✅ | ⬜ | |
+
+NeoForge 1.21 and 1.21.1 share the `NEO_1_21` target. Both report `MCVersion.v1_21` rather than the exact patch version.
 
 </details>
 
