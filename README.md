@@ -149,5 +149,6 @@ The Forge 1.19, 1.19.2 and 1.20 templates are built using Java 17. If building G
 # Mods using Go!Agnostic
 
 - [Polychat3](https://github.com/ModdedMinecraftClub/polychat3)
+- [ServerStarted!](https://github.com/HeatherComputer/ServerStarted)
 
-I'll link Advanced Backups, Server Started! and ModpackInfo here when they use Go!Agnostic.
+I'll link Advanced Backups and ModpackInfo here when they use Go!Agnostic.
