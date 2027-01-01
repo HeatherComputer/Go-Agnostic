@@ -1,8 +1,8 @@
 package computer.heather.goagnostic.api.util.server;
 
 import java.io.File;
+import java.util.function.Consumer;
 
-import computer.heather.goagnostic.api.command.CommandResult;
 import computer.heather.goagnostic.api.command.CommandSource;
 import computer.heather.goagnostic.api.util.player.Player;
 
@@ -34,9 +34,12 @@ public interface Server extends CommandSource {
      * Run a command as a privileged server source, independently of the source that triggered your mod.
      * Don't rely on relative coordinates, as the execution position varies between targets.
      * @param command the command to run, without a leading slash.
-     * @return the captured output and Minecraft's reported success.
+     * @param output receives each message the command sends, never null. May be called from ANY thread, and may
+     *     still be called after this method has returned! Some mods do their work on another thread and reply later.
+     * @return whether Minecraft reported success. This doesn't mean all of the output has arrived, or guarantee the
+     *     desired effect was achieved.
      */
-    CommandResult executeCommand(String command);
+    boolean executeCommand(String command, Consumer<String> output);
     
     /**
      * @return a snapshot of the currently connected players, in no guaranteed order.

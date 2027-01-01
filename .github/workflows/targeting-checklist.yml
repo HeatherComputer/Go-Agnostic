@@ -109,9 +109,9 @@ jobs:
           - [ ] Wrap every player returned by `getPlayers()` in the target's Go!Agnostic `Player` implementation.
           - [ ] Implement privileged server command execution through `executeCommand()`.
           - [ ] Accept commands without a leading `/`.
-          - [ ] Capture command output for `CommandResult.getMessage()`.
-          - [ ] Return an empty string rather than `null` when a command produces no output.
-          - [ ] Report Minecraft's command success through `CommandResult.getSuccess()`.
+          - [ ] Pass each message of command output to the `output` callback, including those sent after the command returns.
+          - [ ] Never pass `null` to `output`.
+          - [ ] Return Minecraft's command success from `executeCommand()`.
           - [ ] Ensure the command execution source has permission to run privileged commands.
           - [ ] Don't rely on a particular execution position for server-run commands.
 

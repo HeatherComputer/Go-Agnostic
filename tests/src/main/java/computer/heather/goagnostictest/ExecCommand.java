@@ -5,7 +5,6 @@ import computer.heather.goagnostic.api.annotations.Command.Argument;
 import computer.heather.goagnostic.api.annotations.Command.Executes;
 import computer.heather.goagnostic.api.baseclasses.GoAgnosticMod;
 import computer.heather.goagnostic.api.command.CommandContext;
-import computer.heather.goagnostic.api.command.CommandResult;
 import computer.heather.goagnostic.api.command.args.ArgumentType;
 import computer.heather.goagnostic.api.util.server.Server;
 
@@ -19,9 +18,7 @@ public class ExecCommand {
         Server server = GoAgnosticMod.getInstance().getServer();
         String cmd = ctx.getArgument("cmd");
 
-        CommandResult result = server.executeCommand(cmd);
-
-        ctx.source.sendMessage(result.getMessage());
+        server.executeCommand(cmd, ctx.source::sendMessage);
 
     }
 

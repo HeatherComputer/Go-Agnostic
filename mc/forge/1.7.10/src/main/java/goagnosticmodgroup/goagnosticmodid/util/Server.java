@@ -2,9 +2,8 @@ package goagnosticmodgroup.goagnosticmodid.util;
 
 import java.io.File;
 import java.util.List;
-import java.util.StringJoiner;
+import java.util.function.Consumer;
 
-import computer.heather.goagnostic.api.command.CommandResult;
 import computer.heather.goagnostic.api.util.player.Player;
 import goagnosticmodgroup.goagnosticmodid.goagnosticmodid;
 import net.minecraft.command.ICommandSender;
@@ -40,9 +39,7 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
     }
 
     @Override
-    public CommandResult executeCommand(String command) {
-        StringJoiner joiner = new StringJoiner("\n");
-        
+    public boolean executeCommand(String command, Consumer<String> output) {
         int result = goagnosticmodid.server.getCommandManager().executeCommand(new ICommandSender() {
 
             @Override
@@ -63,7 +60,7 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
 
             @Override
             public void addChatMessage(IChatComponent message) {
-                joiner.add(message.getUnformattedText());
+                output.accept(message.getUnformattedText());
             }
 
             @Override
@@ -78,7 +75,7 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
             
         }, command);
 
-        return new CommandResult(joiner.toString(), result > 0);
+        return result > 0;
     }
 
     @SuppressWarnings("unchecked")

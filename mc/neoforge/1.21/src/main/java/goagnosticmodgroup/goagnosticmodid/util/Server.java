@@ -2,13 +2,17 @@ package goagnosticmodgroup.goagnosticmodid.util;
 
 import java.io.File;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Consumer;
 
-import computer.heather.goagnostic.api.command.CommandResult;
 import goagnosticmodgroup.goagnosticmodid.goagnosticmodid;
-import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Marker;
 import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.Vec2;
+import net.minecraft.world.phys.Vec3;
 
 public class Server implements computer.heather.goagnostic.api.util.server.Server {
 
@@ -33,15 +37,19 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
     }
 
     @Override
-    public CommandResult executeCommand(String command) {
-        StringBuilder builder = new StringBuilder();
+    public boolean executeCommand(String command, Consumer<String> output) {
         AtomicBoolean success = new AtomicBoolean(); //this is just used to deal with effectively final bs
+        ServerLevel serverWorld = goagnosticmodid.server.overworld();
         //ugh
-        CommandSource source = new CommandSource() {
+        //Some mods, such as spark, tell sources apart by their entity or name, and took this for the console.
+        //So this is an entity as well as the source. It's never added to the world.
+        //The type is PLAYER because Minecraft can't create one of those. With MARKER, a teleport to another dimension
+        //would leave a copy of this in the world.
+        Marker source = new Marker(EntityType.PLAYER, serverWorld) {
 
             @Override
             public void sendSystemMessage(Component component) {
-                builder.append(component.getString() + "\n");
+                output.accept(component.getString());
             }
 
             @Override
@@ -60,14 +68,15 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
             }
             
         };
-        CommandSourceStack stack = goagnosticmodid.server.createCommandSourceStack().withSource(source)
+        CommandSourceStack stack = new CommandSourceStack(source, Vec3.atLowerCornerOf(serverWorld.getSharedSpawnPos()), Vec2.ZERO, serverWorld, 4, "goagnosticmodid command runner",
+         Component.literal("goagnosticmodid command runner"), goagnosticmodid.server, source)
             .withCallback((succeeded, result) -> {
                 success.set(succeeded);
             });
         
         goagnosticmodid.server.getCommands().performPrefixedCommand(stack, command);
 
-        return new CommandResult(builder.toString(), success.get());
+        return success.get();
     }
 
     @Override

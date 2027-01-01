@@ -1,9 +1,8 @@
 package goagnosticmodgroup.goagnosticmodid.util;
 
 import java.io.File;
-import java.util.StringJoiner;
+import java.util.function.Consumer;
 
-import computer.heather.goagnostic.api.command.CommandResult;
 import goagnosticmodgroup.goagnosticmodid.goagnosticmodid;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.entity.player.EntityPlayer;
@@ -38,9 +37,7 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
     }
 
     @Override
-    public CommandResult executeCommand(String command) {
-        StringJoiner joiner = new StringJoiner("\n");
-        
+    public boolean executeCommand(String command, Consumer<String> output) {
         int result = goagnosticmodid.server.commandManager.executeCommand(new ICommandSender() {
 
             @Override
@@ -65,12 +62,12 @@ public class Server implements computer.heather.goagnostic.api.util.server.Serve
 
             @Override 
             public void sendMessage(ITextComponent component) {
-                joiner.add(component.getUnformattedText());
+                output.accept(component.getUnformattedText());
             }
             
         }, command);
 
-        return new CommandResult(joiner.toString(), result > 0);
+        return result > 0;
 
     }
 
